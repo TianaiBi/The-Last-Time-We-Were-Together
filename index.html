@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Television</title>
+    <link rel="stylesheet" href="style.css?v=6" />
+  </head>
+  <body>
+    <main>
+      <section class="receiver" aria-label="Television">
+        <div class="screen">
+          <video
+            id="ch1"
+            src="final channels/channel 1.mp4"
+            preload="auto"
+            playsinline
+            disablepictureinpicture
+          ></video>
+          <video
+            id="inter"
+            src="final channels/Inter-channel.mp4"
+            preload="auto"
+            playsinline
+            disablepictureinpicture
+          ></video>
+          <video
+            id="ch2"
+            src="final channels/channel 2.mp4"
+            preload="auto"
+            playsinline
+            disablepictureinpicture
+          ></video>
+          <canvas id="analogScreen" aria-hidden="true" hidden></canvas>
+          <div id="curtain" aria-hidden="true"></div>
+        </div>
+        <div class="panel">
+          <div class="readout">
+            <span><i id="lamp" aria-hidden="true"></i><output id="channel">CH 1</output></span
+            ><output id="frequency">00.0</output>
+          </div>
+          <div class="sliders">
+            <div class="tuner">
+              <label for="tuning">Tuning</label
+              ><input id="tuning" type="range" min="0" max="100" step="0.1" value="0" />
+              <div class="scale"><span>CH 1</span><span>INTER</span><span>CH 2</span></div>
+            </div>
+            <div class="volume">
+              <label for="volume">Volume <output id="volumeText">65%</output></label
+              ><input id="volume" type="range" min="0" max="100" value="65" />
+            </div>
+          </div>
+          <div class="actions">
+            <button id="power" disabled>Start</button><button id="restart" disabled>Restart</button
+            ><button id="mute" aria-pressed="false">Mute</button
+            ><button id="effectsToggle" aria-pressed="true">Glitch: On</button
+            ><button id="serialConnect">Connect knob</button
+            ><button id="exhibition" aria-pressed="false" disabled>Fullscreen</button>
+          </div>
+          <div class="errors">
+            <p id="status" role="status"></p>
+            <p id="serialStatus" role="status"></p>
+            <p id="exhibitionStatus" role="status"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="mix.js"></script>
+    <script src="effects.js"></script>
+    <script src="app.js?v=6"></script>
+    <script src="serial.js?v=6"></script>
+    <script src="exhibition.js?v=6"></script>
+  </body>
+</html>
